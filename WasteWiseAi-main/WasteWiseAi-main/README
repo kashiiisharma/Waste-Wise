@@ -63,8 +63,7 @@
 ## 📦 Setup Instructions
 
 ```bash
-# Clone the repository
-git clone https://github.com/kaif-saifi/WasteWiseAi.git
+
 
 # Go into the project directory
 cd WasteWiseAi
