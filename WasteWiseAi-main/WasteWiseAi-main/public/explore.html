@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Waste Wise AI</h1>
+        <p>Upload an image of your waste item and get instant suggestions on how to dispose of it properly and learn
+          about its environmental impact.</p>
+        <button class="cta-button" id="scroll-to-upload">Get Started</button>
+      </div>
+    </div>
+  </section>
+  <section class="upload-section" id="upload-section">
+    <div class="container">
+      <h2>Upload Waste Image</h2>
+      <p>Take a photo or upload an image of your waste item to get disposal recommendations</p>
+
+      <div class="upload-container" id="upload-area">
+        <div class="upload-icon">
+          <img
+            src="https://images.pexels.com/photos/802221/pexels-photo-802221.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+            alt="Upload icon" id="preview-image" class="hidden">
+          <div id="upload-icon-default">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 16L12 8" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" />
+              <path d="M9 11L12 8L15 11" stroke="#2E7D32" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M20 16.7428C20 17.2635 19.5941 17.6904 19.0769 17.7223C18.296 17.7711 17.5166 17.8 16.7373 17.8C15.1814 17.8 13.6255 17.7037 12.0696 17.5111C10.0628 17.2593 8.0559 16.9037 6.0491 16.4444C4.9302 16.1756 3.9302 15.1756 3.6604 14.0578C3.2208 12.1867 3 10.279 3 8.33333C3 7.55556 3.04 6.77778 3.12 6C3.16148 5.48444 3.59414 5.08889 4.11868 5.08889H7.33333C7.98133 5.08889 8.55432 5.53333 8.7 6.15556C8.81784 6.64444 8.9 7.14444 8.95124 7.65556C9.04102 8.44444 8.76135 9.2 8.16135 9.73333L7.2 10.6C7.2 10.6 7.4 11.5111 8.5 12.6667C9.6 13.8222 10.5 14 10.5 14L11.4239 13.037C11.9219 12.4578 12.6658 12.1793 13.4239 12.2667C13.9634 12.3244 14.5043 12.4 15.0452 12.5C15.6658 12.6289 16.1219 13.2 16.1219 13.8519V16.7428C16.1219 16.7428 16.1219 16.7428 16.1219 16.7428"
+                stroke="#2E7D32" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <p>Drag & drop or click to upload</p>
+          </div>
+        </div>
+        <input type="file" id="file-input" accept="image/*">
+      </div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Analyzing waste item...</p>
+      </div>
+    </div>
+  </section>
+  <section class="results-section hidden" id="results-section">
+    <div class="container">
+      <h2>Disposal Recommendations</h2>
+      <div class="results-container">
+        <div class="waste-info">
+          <div class="waste-type">
+            <h3 id="waste-type">Loading...</h3>
+            <span class="waste-category" id="waste-category"></span>
+          </div>
+          <div class="disposal-methods">
+            <h4>How to Dispose:</h4>
+            <ul style="list-style: dot;display: flex;flex-direction: column;gap: 1px;padding-bottom: 40px;" id="disposal-methods-list">
+              <!-- Will be populated by JavaScript -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="environmental-impact">
+          <h4>Environmental Impact:</h4>
+          <ul style="list-style: dot;display: flex;flex-direction: column; gap: 16px;padding-bottom: 40px; padding-left: 20px;" id="environmental-impact-text">Loading impact information...</ul>
+          <div class="impact-meter">
+            <div class="impact-level" id="impact-level"></div>
+          </div>
+          <p class="impact-description" id="impact-description"></p>
+        </div>
+
+        <div class="alternatives">
+          <h4>Eco-Friendly Alternatives:</h4>
+          <ul style="list-style: dot;display: flex;flex-direction: column;gap: 1px;padding-bottom: 40px;" id="alternatives-list">
+            <!-- Will be populated by JavaScript -->
+          </ul>
+        </div>
+      </div>
+
+      <button class="cta-button secondary" id="new-upload">Upload Another Image</button>
+    </div>
+  </section>
+  <!-- <script type="module" src="/public/script.js"></script> -->
+
+  <script>
+    const fileInput = document.getElementById('file-input');
+    const previewImage = document.getElementById('preview-image');
+    const uploadIconDefault = document.getElementById('upload-icon-default');
+
+    // fileInput.addEventListener('change', function () {
+    //   const file = this.files[0];
+    //   if (file) {
+    //     const reader = new FileReader();
+
+    //     reader.addEventListener('load', function () {
+    //       previewImage.src = this.result;
+    //       previewImage.classList.remove('hidden');
+    //       uploadIconDefault.splay = 'nostyle.dine'; // hide default icon
+    //     });
+
+    //     reader.readAsDataURL(file);
+    //   }
+    // });
+    fileInput.addEventListener('change', function () {
+      const file = this.files[0];
+
+      if (file) {
+        const reader = new FileReader();
+
+        reader.addEventListener('load', function () {
+          previewImage.src = this.result;
+          previewImage.classList.remove('hidden');
+          uploadIconDefault.style.display = 'none'; // fix the bug in your line
+        });
+
+        reader.readAsDataURL(file);
+        const category = "";
+        // 🔥 Send to backend
+        const formData = new FormData();
+        formData.append('file', file); // "image" should match multer field name
+
+        fetch('http://127.0.0.1:4000/predict', {
+          method: 'POST',
+          body: formData
+        })
+          .then(res => res.json())
+          .then(data => {
+            console.log("Response from backend:", data);
+
+            // You can populate results-section here
+            const payload = {
+              category_: data.class
+            };
+
+            fetch("http://localhost:3000/api/v1/get", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(payload)
+            })
+              .then(res => res.json())
+              .then(newdata => {
+                console.log("Response:", newdata);
+
+
+
+                // Show results section
+                document.getElementById("results-section").classList.remove("hidden");
+
+                // Waste Type and Category
+                document.getElementById("waste-type").textContent = newdata.details.category || "Unknown Waste";
+                // document.getElementById("waste-category").textContent = data.category || "Unknown Category";
+
+                // Disposal Methods List
+                const disposalList = document.getElementById("disposal-methods-list");
+                disposalList.innerHTML = ""; // Clear previous
+                (newdata.details.disposal || []).forEach(method => {
+                  const li = document.createElement("li");
+                  li.textContent = method;
+                  disposalList.appendChild(li);
+                });
+                 // Environmental Impact
+                const impactList = document.getElementById("environmental-impact-text");
+                impactList.innerHTML = ""; // Clear previous
+                (newdata.details.impact || []).forEach(method => {
+                  const li = document.createElement("li");
+                  li.textContent = method;
+                  impactList.appendChild(li);
+                });
+
+               
+                // document.getElementById("environmental-impact-text").textContent =
+                //   newdata.details.impact || "No impact info available.";
+
+                const impactLevel = document.getElementById("impact-level");
+                impactLevel.style.width = newdata.details.toxicity*10 + "%" || "0%"; // assuming score is 0–100
+                // if(newdata.details.toxicity>=7){
+                //   impactLevel.style.backgroundColor ="red";
+                // }
+                // if(newdata.details.toxicity>=4 && newdata.details.toxicity<7){
+                //   impactLevel.style.backgroundColor ="orange";
+                // }
+                // else{
+                //   impactLevel.style.backgroundColor="green";
+                // }
+                switch(newdata.details.toxicity){
+                  case 1:
+                  impactLevel.style.backgroundColor="green"
+                  break;
+                  case 2:
+                  impactLevel.style.backgroundColor="green"
+                  break;
+                  case 3:
+                  impactLevel.style.backgroundColor="green"
+                  break;
+                  case 4:
+                  impactLevel.style.backgroundColor="green"
+                  break;
+                  case 5:
+                  impactLevel.style.backgroundColor="orange"
+                  break;
+                  case 6:
+                  impactLevel.style.backgroundColor="orange"
+                  break;
+                  case 7:
+                  impactLevel.style.backgroundColor="orange"
+                  break;
+                  case 8:
+                  impactLevel.style.backgroundColor="red"
+                  case 9:
+                  impactLevel.style.backgroundColor="red"
+                  case 10:
+                  impactLevel.style.backgroundColor="red"
+                }
+                // impactLevel.style.backgroundColor = getImpactColor(newdata.details.impact); // function defined below
+              
+                document.getElementById("impact-description").textContent =
+                  newdata.details.impact_description || "";
+
+                // Alternatives
+                const alternativesList = document.getElementById("alternatives-list");
+                alternativesList.innerHTML = ""; // Clear previous
+                (newdata.details.eco_friendly_alternatives || []).forEach(item => {
+                  const li = document.createElement("li");
+                  li.textContent = item;
+                  alternativesList.appendChild(li);
+                });
+
+                // Scroll to result
+                document.getElementById("results-section").scrollIntoView({ behavior: "smooth" });
+              })
+
+              .catch(err => console.error("Error:", err));
+          })
+          .catch(err => console.error("Upload failed:", err));
+      }
+      function getImpactColor(score) {
+               if (score >= 7) return "red"; // red for high
+                if (score >= 4) return "orange"; // yellow for medium
+                       return "green"; // green for low
+                      }
+      //   const payload = {
+      //   category_: category
+      //   };
+
+      // fetch("http://localhost:3000/api/v1/get", {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json"
+      //   },
+      //   body: JSON.stringify(payload)
+      // })
+      //   .then(res => res.json())
+      //   .then(data => {
+      //     console.log("Response:", data);
+      //   })
+      //   .catch(err => console.error("Error:", err));
+
+    });
+
+
+
+
+  </script>
+
+</body>
+
+</html>

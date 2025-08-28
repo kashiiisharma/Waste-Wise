@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css\home.css">
+  <link rel="stylesheet" href="css\styles.css">
+  <link rel="stylesheet" href="css\services.css">
+  <link rel="stylesheet" href="css\about-us.css">
+  <link rel="stylesheet" href="css\Contactcss.css">
+  <link rel="stylesheet" href="css\dev.css">
+  <link rel="stylesheet" href="css\modal.css">
+  <link rel="stylesheet" href="css\footer.css">
+  <link rel="stylesheet" href="/public/style.css">
+
+  <link rel="shortcut icon" href="images/Screenshot 2025-04-22 at 11.33.05 PM.png" type="image/x-icon">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+  <title>Waste Wise AI</title>
+</head>
+
+<body>
+  <!-- homepage -->
+  <section id="one"
+    style="background-image: url('/public/images/bg2.jpg'); background-repeat: no-repeat; background-size: 100% 100%;">
+
+    <div>
+      <div class="head-wrapper">
+        <h1 class="heading">
+          <span class="intro intro-1" style="color: white;">Waste Wise AI <span style="color: #CC1E4A;"></span></span>
+          <span class="intro intro-2" style="color: white;">Dispose responsibly,</span>
+          <span class="intro intro-3" style="color: white;"> recycle wisely</span>
+        </h1>
+        <div>
+          <button class="left-bottom" style=" background-color: #cc1f4a"><a
+              style=" color:  white; text-decoration: none;" href="/public/explore.html">Explore -> </a></button>
+        </div>
+      </div>
+
+  </section>
+
+  <!-- ourservices page -->
+  <section id="two">
+    <h1 id="ourservices"> Services</h1>
+    <div class="service-card1">
+      <div class="top-image"><img src="images\map.svg" alt="map logo" srcset=""></div>
+      <h2>Dispose Suggestion</h2>
+      <p>Know best Disposable methods </p>
+      <button class="know-more open-button" id="know-more">Know more</button>
+      <!-- <h5 class="confirm" id="checkauth">Please sign-in to use our services</h5> -->
+    </div>
+    <div class="service-card">
+      <div class="top-image"><img src="images/icons8-bot-48.png" alt=""></div>
+      <h2>AI powered ChatBot</h2>
+      <p>Talk to waste Wise Mitr</p>
+      <button class="know-more" id="know-more1" type="submit">Know more</button>
+
+    </div>
+    <!-- <div class="form-popup" id="myForm">
+        <form action="/action_page.php" class="form-container">
+          <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1wVQMAyyhIRm5XApdWf5GN7o9JAAKS0lR" width="580px" height="480" allowfullscreen="allowfullscreen"></iframe>
+          <button type="button" class="btn cancel" onclick="closeForm()">Close</button>
+        </form>
+      </div> -->
+  </section>
+
+  <!-- about-us -->
+  <section id="three">
+    <h1 id="abt-us">About-us</h1>
+    <div class="abt-wrapper">
+      <img src="images/5592274.jpg" alt="Pricing Image">
+      <div class="abt-content">
+        <h3>Main AIM </h3>
+        <p>The main intention behind developing Waste Wise AI is to empower individuals and communities with smart,
+          accessible tools to promote responsible waste disposal, protect the environment, and build a cleaner,
+          healthier future.
+        </p>
+      </div>
+    </div>
+    <div class="abt-wrapper">
+      <img src="images/icons8-services.svg" alt="Commodities Image">
+      <div class="abt-content content-2">
+        <h3>What We Do</h3>
+        <p>We provide an intelligent platform where users can simply input or upload information about waste items, and
+          get instant recommendations for safe disposal methods, recycling options, and harmful effects if mismanaged.
+        </p>
+      </div>
+    </div>
+    <div class="abt-wrapper">
+      <img src="images/3467446.jpg" alt="Waste Image">
+      <div class="abt-content content-3">
+        <h3>Our Vision</h3>
+        <p>A future where waste management is second nature — where every individual has access to smart, easy tools to
+          protect the environment, starting from their own homes.
+        </p>
+      </div>
+    </div>
+
+
+  </section>
+  <!-- contact-us -->
+  <section id="four">
+    <h1 id="even-h1">Contact-us</h1>
+    <div class="contact-us">
+      <div class="cnt-img">
+        <img src="images\contact-image.svg" alt="Connect Image">
+      </div>
+      <form class="gform" method="POST" data-email="ucoeproject@gmail.com" name="google-sheet">
+        <div class="cnt-bx">
+          <input type="text" id="name" class="name" name="name" required="required">
+          <span>Full Name(XYZ)</span>
+        </div>
+        <div class="cnt-bx">
+          <input type="text" id="email" class="email" name="email" required="required">
+          <span>Email Address(xyz@email.com)</span>
+        </div>
+        <div class="cnt-bx">
+          <textarea name="message" class="message" id="message" cols="80" rows="10" required="required"></textarea>
+          <span>Comments/Suggestions/Complaints</span>
+        </div>
+        <button class="cnt-btn" type="submit" id="contact" onclick="location.href = 'index.html';">Submit</button>
+      </form>
+    </div>
+    <!--mobile view code for contact form --->
+    <div class="contact-us-mob">
+      <div class="contact-us-form">
+        <form class="gform" method="POST" data-email="ucoeproject@gmail.com" name="google-sheet" s="s">
+          <div class="cnt-img-mob">
+            <img src="images\contact-image.svg" alt="Connect Image">
+          </div>
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" name="fullname" placeholder="Name">
+
+          <label for="email">Email Id</label>
+          <input type="text" id="email" class="email" name="email" placeholder="xyz@email.com" required="required">
+
+          <label for="subject">Comments/Suggestions/Complaints</label>
+          <textarea id="subject" name="subject" placeholder="Comments....." style="height:200px"></textarea>
+
+          <button class="cnt-mob-btn" type="submit" id="contact" onclick="location.href = 'index.html';">Submit</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- Developer -->
+
+  <!-- <section class="aboutNew">
+    <h1>About Waste Wise AI </h1>
+    <div class="content">
+      <div class="left">
+        <p id="para">WasteWise AI is your smart companion for making eco-friendly choices in waste management. Our
+          mission is to empower individuals with accurate, actionable insights on how to dispose of various waste items
+          responsibly, reducing environmental damage and supporting a sustainable future.</p>
+        <p>Leveraging advanced image recognition technology, WasteWise AI identifies waste materials and offers tailored
+          disposal recommendations based on the item's type and its environmental footprint.</p>
+
+      </div>
+      <div class="right">
+        <div class="card ">
+          <h2>75%</h2>
+          <p>of waste can be recycled<br>or composted</p>
+        </div>
+        <div class="card">
+          <h2>100+</h2>
+          <p>waste items in our<br>database</p>
+        </div>
+        <div class="card">
+          <h2>24/7</h2>
+          <p>available to help you<br>dispose properly</p>
+        </div>
+      </div>
+    </div>
+
+  </section> -->
+  <!-- <section class="information">
+<section class="btns">
+    <ul>
+      <li><button class="btn" onclick="showData('E-waste')">E-waste</button></li>
+      <li><button class="btn" onclick="showData('Surgical waste')">Surgical Waste</button></li>
+      <li><button class="btn" onclick="showData('Paper')">Paper</button></li>
+      <li><button class="btn" onclick="showData('Plastic')">Plastic</button></li>
+      <li><button class="btn" onclick="showData('Glass')">Glass</button></li>
+      <li><button class="btn" onclick="showData('Organic_waste')">Organic Waste</button></li>
+    </ul>
+  </section> 
+  <section class="info">
+    <div class="infoHeading">
+      <h1 class="head" id="heading"></h1>
+    </div>
+    <div class="infocards" style="color: #2e6f95;">
+      <div class="infocard-container">
+        <div class="infocard" id="card1">
+         <h2>75%</h2>
+            <p>of waste can be <br> recycled <br> or composted</p> -->
+        </div>
+        <div class="card" id="card2">
+          <!-- <h2>100+</h2>
+            <p>waste items in our <br> database</p> -->
+        </div>
+        <div class="card" id="card3">
+          <!-- <h2>24/7</h2>
+            <p>available to help you <br> dispose properly</p> -->
+        </div>
+        <div class="card" id="card4">
+          <!-- <h2>Eco Tip</h2>
+            <p>Segregate dry and wet <br> waste daily!</p> -->
+        </div>
+      </div>
+    </div>
+  </section>
+  </section> 
+
+
+
+  <!-- preloader -->
+  <!-- <div class="preload">
+                                       <svg viewbox="0 0 89 106" width="100px" fill="none" xmlns="/public/images/Screenshot 2025-04-22 at 11.33.05 PM.png">
+                                        <path id="plogo" stroke="#E7EAEE" stroke-width="4" d="M20 80 L 40 20 L 60 80 L 80 20 L 100 80"/>
+                                      </svg> -->
+  <img id="plogo" style="border-radius: 20%;" src="/public/images/Screenshot 2025-04-22 at 11.33.05 PM.png"
+    height="200px" width="250px">
+  <div id="boxes">
+    <div class="box red"></div>
+    <div class="box blue"></div>
+    <div class="box green"></div>
+    <div class="box cyan"></div>
+  </div>
+  </div>
+  <!-- navbar -->
+  <nav class="navbar">
+    <div class="logobox">
+      <!-- <svg class="logo" viewbox="0 0 85 103" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M50 1H1V25C1 25 36.5 23.5 45.5 25C54.5 26.5 55 32 55 36C55 40 51.5504 46.0249 45.5 46H29V65H32.5L52.5 102.5H84L61.5 62.5C77.5976 55.9167 85.5 47.5 83 27.5C80.5 7.5 55 0.999994 50 1Z"/>
+                                        </svg> -->
+      <img src="images/Screenshot 2025-04-22 at 11.33.05 PM.png" alt="" height="80px" width="100px"
+        style="border-radius: 10px;">
+    </div>
+    <div class="navlinks" id="navlinks" style="color: black;">
+      <a class="one" style="color: white;" href="#one">Home</a>
+      <a class="two" style="color: white;" href="#two">Services</a>
+      <a class="three" style="color: white;" href="#abt-us">About</a>
+      <a class="four" style="color: white;" href="#four">Contact</a>
+
+    </div>
+    <div class="ham-right">
+
+      <div class="hamburger-menu" id="hamburger-menu">
+
+        <svg viewbox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path id="top-line" d="M0 1H11H22" stroke="#E7EAEE" />
+          <line id="bottom-line" y1="22.5" x2="22" y2="22.5" stroke="#E7EAEE" />
+          <line id="middle-line" y1="11.5" x2="22" y2="11.5" stroke="#E7EAEE" />
+        </svg>
+      </div>
+    </div>
+  </nav>
+  <script src="https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js"></script>
+  <script src="app2.js"></script>
+  <script src="home.js"></script>
+  <script src="main.js"></script>
+  <script src="/public/app.js"></script>
+
+  <script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwvHHMThX2r7bcOKkn-26rG442JNQAfEJQsN-nzJg/exec'
+    const form = document.forms['google-sheet']
+
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      fetch(scriptURL, {
+        method: 'POST',
+        body: new FormData(form)
+      }).then(response => alert("Thanks for Contacting us..! We Will Contact You Soon...")).catch(error => console.error('Error!', error.message))
+    })
+  </script>
+
+  <!-- Swiper JS -->
+  <script src="../package/swiper-bundle.min.js"></script>
+
+  <!-- Initialize Swiper -->
+  <script>
+    var swiper = new Swiper('.swiper-container', {
+      effect: 'coverflow',
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: 'auto',
+      coverflowEffect: {
+        rotate: 50,
+        stretch: 0,
+        depth: 100,
+        modifier: 1,
+        slideShadows: true
+      },
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false
+      },
+      pagination: {
+        el: '.swiper-pagination'
+      }
+    });
+  </script>
+
+  <!-- The core Firebase JS SDK is always required and must be listed first -->
+  <script src="https://www.gstatic.com/firebasejs/8.2.7/firebase-app.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/8.2.7/firebase-auth.js"></script>
+  <!-- TODO: Add SDKs for Firebase products that you want to use https://firebase.google.com/docs/web/setup#available-libraries -->
+
+  <script>
+    // Your web app's Firebase configuration
+    var firebaseConfig = {
+      apiKey: "AIzaSyAaGNItiFcE0O3BxO33cOLkp2eSWLwtLJU",
+      authDomain: "auth-5e4f5.firebaseapp.com",
+      projectId: "auth-5e4f5",
+      storageBucket: "auth-5e4f5.appspot.com",
+      messagingSenderId: "1090701758939",
+      appId: "1:1090701758939:web:88928f46c79432788b17fe"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    document.getElementById("loginbtn").addEventListener('click', Googlelogin)
+    document.getElementById("logoutbtn").addEventListener('click', Logoutuser)
+
+    let provider = new firebase.auth.GoogleAuthProvider()
+
+    function Googlelogin() {
+      console.log('login button call')
+      firebase.auth().signInWithPopup(provider).then(res => {
+        console.log(res.user)
+        userdetails(res.user)
+        reloadPage()
+      }).catch(err => {
+        console.log(err)
+      })
+    }
+
+    function checkAuthState() {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          document.getElementById("loginbtn").style.display = "none"
+          document.getElementById("logoutbtn").style.display = "block"
+          userdetails(user)
+          reloadPage()
+        } else {
+          document.getElementById("loginbtn").style.display = "block"
+          document.getElementById("logoutbtn").style.display = "none"
+          document.getElementById("know-more").style.display = "none"
+          document.getElementById("checkauth1").style.display = "block"
+          document.getElementById("checkauth").style.display = "block"
+          document.getElementById("know-more1").style.display = "none"
+          document.getElementById("user").style.display = "none"
+          reloadpage()
+        }
+      })
+    }
+
+    function reloadPage() {
+      if (window.localStorage) {
+        if (!localStorage.getItem('firstLoad')) {
+          localStorage['firstLoad'] = true;
+          window.location.reload();
+        } else
+          localStorage.removeItem('firstLoad');
+      }
+    }
+
+    function userdetails(user) {
+      document.getElementById('user').innerHTML = `
+            <p> Hello!, ${user.displayName}</p>`
+    }
+
+    function Logoutuser() {
+      console.log('logout button call')
+      firebase.auth().signOut().then(() => {
+        document.getElementById("loginbtn").style.display = "block"
+        document.getElementById("logoutbtn").style.display = "none"
+
+      }).catch(err => {
+        console.log(err)
+      })
+    }
+    checkAuthState()
+
+
+
+    const WasteFacts = {
+      Plastic: {
+        card1: "Around 8 million tons of plastic waste are produced per day globally.",
+        card2: "Plastic pollution affects over 700 marine species and millions of humans indirectly.",
+        card3: "Disposal solutions include recycling, biodegradable alternatives, and plastic bans.",
+        card4: "Plastic pollution has affected millions of lives, especially in coastal areas."
+      },
+      "E-waste": {
+        card1: "Over 50 million tons of electronic waste are generated globally each year.",
+        card2: "E-waste contains toxic substances like lead, mercury, and cadmium.",
+        card3: "Proper disposal involves recycling through certified e-waste recyclers.",
+        card4: "Only about 20% of global e-waste is properly recycled."
+      },
+      "Surgical waste": {
+        card1: "Surgical waste includes sharps, gauze, and contaminated instruments.",
+        card2: "Improper disposal can spread infections and diseases like Hepatitis and HIV.",
+        card3: "Requires incineration or treatment through autoclaving before disposal.",
+        card4: "Handled by certified biomedical waste management services."
+      },
+      Paper: {
+        card1: "Paper can be recycled up to 5-7 times before fibers become too weak.",
+        card2: "Recycling 1 ton of paper saves around 17 trees and 7,000 gallons of water.",
+        card3: "Keep paper dry and separate from food waste for easy recycling.",
+        card4: "Use digital alternatives and double-sided printing to reduce paper waste."
+      },
+      Glass: {
+        card1: "Glass is 100% recyclable and can be recycled endlessly without quality loss.",
+        card2: "Each ton of recycled glass saves over a ton of natural resources.",
+        card3: "Avoid mixing glass with ceramics or light bulbs in recycling bins.",
+        card4: "Colored glass should be sorted separately for effective recycling."
+      },
+      Metal: {
+        card1: "Metals like aluminum and steel are highly recyclable and retain their properties.",
+        card2: "Recycling aluminum saves 95% of the energy used in making new aluminum.",
+        card3: "Metal scraps should be cleaned and taken to scrap dealers or recycling centers.",
+        card4: "Most household metals can be reused or repurposed easily."
+      },
+      Organic_waste: {
+        card1: "Organic waste includes food scraps, garden waste, and biodegradable items.",
+        card2: "It makes up nearly 50% of total household waste globally.",
+        card3: "Can be composted at home or through community composting programs.",
+        card4: "Proper composting reduces landfill waste and enriches soil naturally."
+      }
+    };
+
+
+    function showData(type) {
+      document.getElementById('heading').innerText = type
+      document.getElementById("card1").innerHTML = `<h3>${WasteFacts[type].card1}</h3>`
+      document.getElementById("card2").innerHTML = `<h3>${WasteFacts[type].card2}</h3>`
+      document.getElementById("card3").innerHTML = `<h3>${WasteFacts[type].card3}</h3>`
+      document.getElementById("card4").innerHTML = `<h3>${WasteFacts[type].card4}</h3>`
+
+    }
+  
+  </script>
+  <script src="https://cdn.botpress.cloud/webchat/v2.4/inject.js"></script>
+  <script src="https://files.bpcontent.cloud/2025/05/03/23/20250503231345-O2TA9VCM.js"></script>
+      
+  <script>
+    window.botpressWebChat.init({
+      "botId": "WasteWise AI",
+      "hostUrl": "https://cdn.botpress.cloud/webchat/v1",
+      "messagingUrl": "https://messaging.botpress.cloud",
+      "clientId": "9447c27d-a513-4f79-822c-5399525c6d18"
+    });
+  </script>
+   
+    
+
+
+</body>
+
+</html>
+
+<!--MIT License Copyright (c) 2021 REDIVIVUS Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including
+                                without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright
+                                notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+                                MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+                                OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. -->

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .btns{
+    display: flex;
+  }
+  ul{
+   position: relative;
+   top: 30px;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    text-decoration: none;
+    list-style: none;
+    justify-content: center;
+    margin: auto;
+  }
+  .btn{
+background-color: #013F59;
+color: white;
+height: 42px;
+width: 144px;
+border: 1px solid #013F59 ;
+border-radius: 6px;
+  }
+  .btn:hover{
+    opacity: 2;
+    color: aliceblue;
+  }
+  .btn:active{
+    background-color: beige;
+  }
+  .info{
+    position: relative;
+    top: 60px;
+  }
+  
+  body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 40px;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns:1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 30px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h2 {
+  color: #2e6f95;
+  font-size: 2rem;
+  margin: 0 0 10px;
+}
+
+.card p {
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.infoHeading{
+  position: relative;
+   top: -6px;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    text-decoration: none;
+    list-style: none;
+    justify-content: center;
+    margin: auto;
+}
+
+</style>
+<body>
+  <section class="btns">
+    <ul>
+      <li><button class="btn" onclick="showData('E-waste')">E-waste</button></li>
+      <li><button class="btn" onclick="showData('Surgical waste')">Surgical Waste</button></li>
+      <li><button class="btn" onclick="showData('Paper')">Paper</button></li>
+      <li><button class="btn"  onclick="showData('Plastic')">Plastic</button></li>
+      <li><button class="btn" onclick="showData('Glass')">Glass</button></li>
+      <li><button class="btn" onclick="showData('Organic_waste')">Organic Waste</button></li>
+    </ul>
+  </section>
+  <section class="info">
+    <div class="infoHeading">
+      <h1 class="head" id="heading"></h1>
+    </div>
+    <div class="cards" style="color: #2e6f95;">
+      <div class="card-container">
+        <div class="card" id="card1">
+          <!-- <h2>75%</h2>
+          <p>of waste can be <br> recycled <br> or composted</p> -->
+        </div>
+        <div class="card" id="card2">
+          <!-- <h2>100+</h2>
+          <p>waste items in our <br> database</p> -->
+        </div>
+        <div class="card" id="card3">
+          <!-- <h2>24/7</h2>
+          <p>available to help you <br> dispose properly</p> -->
+        </div>
+        <div class="card" id="card4">
+          <!-- <h2>Eco Tip</h2>
+          <p>Segregate dry and wet <br> waste daily!</p> -->
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const WasteFacts = {
+  Plastic: {
+    card1: "Around 8 million tons of plastic waste are produced per day globally.",
+    card2: "Plastic pollution affects over 700 marine species and millions of humans indirectly.",
+    card3: "Disposal solutions include recycling, biodegradable alternatives, and plastic bans.",
+    card4: "Plastic pollution has affected millions of lives, especially in coastal areas."
+  },
+  "E-waste": {
+    card1: "Over 50 million tons of electronic waste are generated globally each year.",
+    card2: "E-waste contains toxic substances like lead, mercury, and cadmium.",
+    card3: "Proper disposal involves recycling through certified e-waste recyclers.",
+    card4: "Only about 20% of global e-waste is properly recycled."
+  },
+  "Surgical waste": {
+    card1: "Surgical waste includes sharps, gauze, and contaminated instruments.",
+    card2: "Improper disposal can spread infections and diseases like Hepatitis and HIV.",
+    card3: "Requires incineration or treatment through autoclaving before disposal.",
+    card4: "Handled by certified biomedical waste management services."
+  },
+  Paper: {
+    card1: "Paper can be recycled up to 5-7 times before fibers become too weak.",
+    card2: "Recycling 1 ton of paper saves around 17 trees and 7,000 gallons of water.",
+    card3: "Keep paper dry and separate from food waste for easy recycling.",
+    card4: "Use digital alternatives and double-sided printing to reduce paper waste."
+  },
+  Glass: {
+    card1: "Glass is 100% recyclable and can be recycled endlessly without quality loss.",
+    card2: "Each ton of recycled glass saves over a ton of natural resources.",
+    card3: "Avoid mixing glass with ceramics or light bulbs in recycling bins.",
+    card4: "Colored glass should be sorted separately for effective recycling."
+  },
+  Metal: {
+    card1: "Metals like aluminum and steel are highly recyclable and retain their properties.",
+    card2: "Recycling aluminum saves 95% of the energy used in making new aluminum.",
+    card3: "Metal scraps should be cleaned and taken to scrap dealers or recycling centers.",
+    card4: "Most household metals can be reused or repurposed easily."
+  },
+  Organic_waste: {
+    card1: "Organic waste includes food scraps, garden waste, and biodegradable items.",
+    card2: "It makes up nearly 50% of total household waste globally.",
+    card3: "Can be composted at home or through community composting programs.",
+    card4: "Proper composting reduces landfill waste and enriches soil naturally."
+  }
+};
+
+
+    function showData(type) {
+      document.getElementById('heading').innerText=type
+      document.getElementById("card1").innerHTML = `<h3>${WasteFacts[type].card1}</h3>`
+      document.getElementById("card2").innerHTML = `<h3>${WasteFacts[type].card2}</h3>`
+      document.getElementById("card3").innerHTML = `<h3>${WasteFacts[type].card3}</h3>`
+      document.getElementById("card4").innerHTML = `<h3>${WasteFacts[type].card4}</h3>`
+      
+    }
+  </script>
+</body>
+</html>
